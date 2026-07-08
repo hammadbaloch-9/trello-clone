@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Card Generator</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+<body>
+  <!-- <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-badge"><i class="fa-solid fa-layer-group"></i></div>
+        <div>
+          <h1>TRELLO</h1>
+          <p>Generate, edit, and manage cards</p>
+        </div>
+      </div> -->
+
+      <form id="cardForm" class="panel form-card">
+        <h2>Create Card</h2>
+
+        <label>
+          Card title
+          <input type="text" id="title" placeholder="E.g. Launch landing page" required />
+        </label>
+
+        <label>
+          Description
+          <textarea id="description" rows="5" placeholder="Add card details..." required></textarea>
+        </label>
+
+        <div class="row">
+          <label>
+            Label
+            <input type="text" id="label" placeholder="Design" />
+          </label>
+
+          <label>
+            Priority
+            <select id="priority">
+              <option>Low</option>
+              <option selected>Medium</option>
+              <option>High</option>
+            </select>
+          </label>
+        </div>
+
+        <button type="submit" class="primary-btn">
+          <i class="fa-solid fa-plus"></i> Generate Card
+        </button>
+      </form>
+    </aside>
+
+    <main class="main">
+      <header class="hero panel">
+        <div>
+          <span class="eyebrow">Trello-style card generator</span>
+          <h2>Build cards in seconds</h2>
+          <p>Create cards, edit them with the pencil icon, and delete them when finished.</p>
+        </div>
+      </header>
+
+      <section>
+        <div class="section-head">
+          <h3>Your Cards</h3>
+          <span id="cardCount">0 cards</span>
+        </div>
+        <div id="cardBoard" class="board"></div>
+      </section>
+    </main>
+  </div>
+
+  <div id="editModal" class="modal hidden">
+    <div class="modal-content panel">
+      <div class="modal-head">
+        <h3>Edit Card</h3>
+        <button id="closeModal" class="icon-btn"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+
+      <form id="editForm" class="edit-form">
+        <input type="hidden" id="editId" />
+
+        <label>
+          Card title
+          <input type="text" id="editTitle" required />
+        </label>
+
+        <label>
+          Description
+          <textarea id="editDescription" rows="5" required></textarea>
+        </label>
+
+        <div class="row">
+          <label>
+            Label
+            <input type="text" id="editLabel" />
+          </label>
+
+          <label>
+            Priority
+            <select id="editPriority">
+              <option>basic</option>
+              <option>Medium</option>
+              <option>Full</option>
+            </select>
+          </label>
+        </div>
+
+        <button type="submit" class="primary-btn">
+          <i class="fa-solid fa-floppy-disk"></i> Save Changes
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
